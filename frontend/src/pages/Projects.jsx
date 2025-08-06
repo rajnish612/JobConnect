@@ -27,7 +27,7 @@ const Projects = () => {
 
   const fetchProjects = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/projects/my-projects');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/projects/my-projects`);
       setProjects(response.data);
     } catch (error) {
       setError('Failed to fetch projects');
@@ -61,10 +61,10 @@ const Projects = () => {
       };
 
       if (editingProject) {
-        const response = await axios.put(`http://localhost:5000/api/projects/${editingProject._id}`, projectData);
+        const response = await axios.put(`${import.meta.env.VITE_API_URL}/api/projects/${editingProject._id}`, projectData);
         setProjects(projects.map(p => p._id === editingProject._id ? response.data.project : p));
       } else {
-        const response = await axios.post('http://localhost:5000/api/projects', projectData);
+        const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/projects`, projectData);
         setProjects([response.data.project, ...projects]);
       }
 
@@ -95,7 +95,7 @@ const Projects = () => {
     }
 
     try {
-      await axios.delete(`http://localhost:5000/api/projects/${projectId}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/projects/${projectId}`);
       setProjects(projects.filter(p => p._id !== projectId));
     } catch (error) {
       setError('Failed to delete project');

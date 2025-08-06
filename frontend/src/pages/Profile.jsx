@@ -29,9 +29,18 @@ const Profile = () => {
     }
   }, [user]);
 
+  useEffect(() => {
+    if (user?.name && !profile) {
+      setFormData(prev => ({
+        ...prev,
+        name: user.name
+      }));
+    }
+  }, [user, profile]);
+
   const fetchProfile = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/profiles/me');
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/profiles/me`);
       const profileData = response.data;
       setProfile(profileData);
       setFormData({
@@ -94,9 +103,9 @@ const Profile = () => {
 
       let response;
       if (profile) {
-        response = await axios.put('http://localhost:5000/api/profiles', profileData);
+        response = await axios.put(`${import.meta.env.VITE_API_URL}/api/profiles`, profileData);
       } else {
-        response = await axios.post('http://localhost:5000/api/profiles', profileData);
+        response = await axios.post(`${import.meta.env.VITE_API_URL}/api/profiles`, profileData);
       }
 
       setProfile(response.data.profile);

@@ -31,7 +31,7 @@ const Browse = () => {
       params.append('page', pagination.currentPage);
       params.append('limit', '10');
 
-      const response = await axios.get(`http://localhost:5000/api/profiles/search?${params}`);
+      const response = await axios.get(`${import.meta.env.VITE_API_URL}/api/profiles/search?${params}`);
       setProfiles(response.data.profiles);
       setPagination({
         currentPage: response.data.currentPage,
@@ -39,7 +39,6 @@ const Browse = () => {
         total: response.data.total
       });
     } catch (error) {
-      console.error('Failed to fetch profiles:', error);
     } finally {
       setLoading(false);
     }

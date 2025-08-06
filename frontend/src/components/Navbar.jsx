@@ -15,7 +15,7 @@ const Navbar = () => {
           <div className="flex items-center space-x-4">
             {user ? (
               <>
-                <span className="text-sm">Welcome, {user.email}</span>
+                <span className="text-sm">Welcome, {user.name || user.email}</span>
                 {user.role === 'jobseeker' && (
                   <>
                     <Link to="/profile" className="hover:text-blue-200">Profile</Link>
@@ -25,6 +25,7 @@ const Navbar = () => {
                 {user.role === 'recruiter' && (
                   <Link to="/browse" className="hover:text-blue-200">Browse Developers</Link>
                 )}
+                <Link to="/settings" className="hover:text-blue-200">Settings</Link>
                 <button
                   onClick={logout}
                   className="bg-blue-700 hover:bg-blue-800 px-3 py-1 rounded"
